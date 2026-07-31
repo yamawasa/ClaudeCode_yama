@@ -23,17 +23,38 @@ function checkWinner() {
   return null;
 }
 
+function clearCell(index) {
+  const cell = cells[index];
+  cell.textContent = '';
+  cell.classList.remove('stone-o', 'stone-x', 'age-0', 'age-1', 'age-2');
+}
+
+function updateStoneAges(player) {
+  const stones = playerStones[player];
+  const newestIndex = stones.length - 1;
+  stones.forEach((cellIndex, i) => {
+    const ageFromNewest = newestIndex - i;
+    const cell = cells[cellIndex];
+    cell.classList.remove('age-0', 'age-1', 'age-2');
+    cell.classList.add(`age-${ageFromNewest}`);
+  });
+}
+
 function placeStone(index) {
   board[index] = currentPlayer;
-  cells[index].textContent = currentPlayer;
+  const cell = cells[index];
+  cell.textContent = currentPlayer;
+  cell.classList.add(currentPlayer === '○' ? 'stone-o' : 'stone-x');
 
   const stones = playerStones[currentPlayer];
   stones.push(index);
   if (stones.length > MAX_STONES) {
     const removedIndex = stones.shift();
     board[removedIndex] = '';
-    cells[removedIndex].textContent = '';
+    clearCell(removedIndex);
   }
+
+  updateStoneAges(currentPlayer);
 }
 
 function handleClick(event) {
@@ -58,7 +79,7 @@ function resetGame() {
   gameOver = false;
   playerStones = { '○': [], '×': [] };
   message.textContent = '';
-  cells.forEach(cell => (cell.textContent = ''));
+  cells.forEach((_, index) => clearCell(index));
 }
 
 cells.forEach(cell => cell.addEventListener('click', handleClick));

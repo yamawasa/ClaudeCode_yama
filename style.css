@@ -23,6 +23,27 @@ body {
   cursor: pointer;
 }
 
+.stone-o {
+  color: #2563eb;
+}
+
+.stone-x {
+  color: #dc2626;
+}
+
+/* 新しい石ほど濃く、古い石(次に消える石)ほど薄く表示する */
+.age-0 {
+  opacity: 1;
+}
+
+.age-1 {
+  opacity: 0.6;
+}
+
+.age-2 {
+  opacity: 0.3;
+}
+
 #message {
   font-size: 20px;
   margin-top: 10px;
