@@ -4,54 +4,21 @@ body {
   margin-top: 40px;
 }
 
-#rule {
-  color: #555;
-  font-size: 14px;
-}
-
-#board {
-  display: grid;
-  grid-template-columns: repeat(3, 100px);
-  grid-template-rows: repeat(3, 100px);
-  gap: 4px;
-  justify-content: center;
-  margin: 20px auto;
-}
-
-.cell {
-  font-size: 32px;
-  cursor: pointer;
-}
-
-.stone-o {
-  color: #2563eb;
-}
-
-.stone-x {
-  color: #dc2626;
-}
-
-/* 新しい石ほど濃く、古い石(次に消える石)ほど薄く表示する */
-.age-0 {
-  opacity: 1;
-}
-
-.age-1 {
-  opacity: 0.6;
-}
-
-.age-2 {
-  opacity: 0.3;
-}
-
-#message {
+#game-list {
+  list-style: none;
+  padding: 0;
   font-size: 20px;
-  margin-top: 10px;
 }
 
-#reset {
-  margin-top: 16px;
-  padding: 8px 16px;
-  font-size: 16px;
-  cursor: pointer;
+#game-list li {
+  margin: 16px 0;
+}
+
+#game-list a {
+  color: #2563eb;
+  text-decoration: none;
+}
+
+#game-list a:hover {
+  text-decoration: underline;
 }

@@ -2,25 +2,14 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8">
-  <title>○×ゲーム</title>
+  <title>ゲーム一覧</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <h1>○×ゲーム</h1>
-  <p id="rule">自分の石は常に3個まで。4個目を置くと一番古い石が消えます。</p>
-  <div id="board">
-    <button class="cell" data-index="0"></button>
-    <button class="cell" data-index="1"></button>
-    <button class="cell" data-index="2"></button>
-    <button class="cell" data-index="3"></button>
-    <button class="cell" data-index="4"></button>
-    <button class="cell" data-index="5"></button>
-    <button class="cell" data-index="6"></button>
-    <button class="cell" data-index="7"></button>
-    <button class="cell" data-index="8"></button>
-  </div>
-  <p id="message"></p>
-  <button id="reset">リセット</button>
-  <script src="script.js"></script>
+  <h1>ゲーム一覧</h1>
+  <ul id="game-list">
+    <li><a href="tictactoe/">○×ゲーム（三目並べ）</a></li>
+    <li><a href="janken/">じゃんけん</a></li>
+  </ul>
 </body>
 </html>
