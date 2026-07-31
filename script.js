@@ -5,6 +5,9 @@ let board = Array(9).fill('');
 let currentPlayer = '○';
 let gameOver = false;
 
+const MAX_STONES = 3;
+let playerStones = { '○': [], '×': [] };
+
 const WIN_PATTERNS = [
   [0, 1, 2], [3, 4, 5], [6, 7, 8],
   [0, 3, 6], [1, 4, 7], [2, 5, 8],
@@ -17,25 +20,29 @@ function checkWinner() {
       return board[a];
     }
   }
-  if (board.every(cell => cell !== '')) {
-    return 'draw';
-  }
   return null;
+}
+
+function placeStone(index) {
+  board[index] = currentPlayer;
+  cells[index].textContent = currentPlayer;
+
+  const stones = playerStones[currentPlayer];
+  stones.push(index);
+  if (stones.length > MAX_STONES) {
+    const removedIndex = stones.shift();
+    board[removedIndex] = '';
+    cells[removedIndex].textContent = '';
+  }
 }
 
 function handleClick(event) {
   const index = event.target.dataset.index;
   if (gameOver || board[index] !== '') return;
 
-  board[index] = currentPlayer;
-  event.target.textContent = currentPlayer;
+  placeStone(index);
 
   const winner = checkWinner();
-  if (winner === 'draw') {
-    message.textContent = '引き分けです';
-    gameOver = true;
-    return;
-  }
   if (winner) {
     message.textContent = `${winner} の勝ちです！`;
     gameOver = true;
@@ -49,6 +56,7 @@ function resetGame() {
   board = Array(9).fill('');
   currentPlayer = '○';
   gameOver = false;
+  playerStones = { '○': [], '×': [] };
   message.textContent = '';
   cells.forEach(cell => (cell.textContent = ''));
 }
